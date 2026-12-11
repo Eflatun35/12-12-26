@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeynep & Hüseyin • 12.12.2026</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- Okuma ilerleme çizgisi -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Arka plan yumuşak parıltı ve yaprak taneleri -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <div id="petals-layer"></div>
+  </div>
+
+  <!-- 1. ŞİFRE KORUMA EKRANI -->
+  <section id="lock-screen" class="lock-screen" aria-label="Şifreli Giriş">
+    <div class="lock-card">
+      <div class="wax-seal" aria-hidden="true">
+        <span>Z&H</span>
+      </div>
+      <p id="lock-date" class="lock-date">12 • 12 • 2026</p>
+      <h1 id="lock-title" class="lock-title">Zeynep</h1>
+      <p id="lock-prompt" class="lock-subtitle"></p>
+
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            id="password-input"
+            type="password"
+            placeholder="Şifreyi yaz..."
+            aria-label="Şifre"
+            required
+          />
+          <button
+            type="button"
+            id="toggle-visibility"
+            class="icon-btn"
+            aria-label="Şifreyi göster veya gizle"
+            title="Göster / Gizle"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="unlock-btn">
+          <span>Kapıyı Aç</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+
+        <p id="lock-error" class="lock-error" role="alert" aria-live="polite"></p>
+        <p id="lock-hint" class="lock-hint"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. ANA İÇERİK (Uzun, merak uyandıran edebi yolculuk) -->
+  <main id="main-content" class="main-content hidden" aria-hidden="true">
+    <!-- Yüzen Müzik Çalar -->
+    <aside class="music-bar" aria-label="Müzik Çalar">
+      <button id="music-toggle" class="music-btn" type="button" aria-label="Müziği başlat veya duraklat">
+        <span class="music-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+      </button>
+      <div class="music-meta">
+        <span id="music-title" class="music-title">Bir Sana Yandım</span>
+        <span id="music-status" class="music-status">Emre Fel</span>
+      </div>
+      <audio id="bg-audio" loop preload="auto"></audio>
+    </aside>
+
+    <!-- PERDE I: Tam Ekran Açılış -->
+    <header class="hero-stage">
+      <div class="hero-inner reveal-on-scroll is-visible">
+        <p id="hero-eyebrow" class="eyebrow"></p>
+        <h1 id="hero-title" class="hero-title"></h1>
+        <p id="hero-subtitle" class="hero-subtitle"></p>
+        <div class="divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <path d="M12 21s-6.8-4.4-9.1-8.2C1.2 10 2.5 6.2 6 5.5c2-.4 3.9.5 5 2 1.1-1.5 3-2.4 5-2 3.5.7 4.8 4.5 3.1 7.3C18.8 16.6 12 21 12 21Z" />
+          </svg>
+          <span></span>
+        </div>
+      </div>
+
+      <a href="#counter-stage" class="scroll-cue">
+        <span id="hero-scroll-cue">Aşağı doğru ilerle</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </a>
+    </header>
+
+    <!-- PERDE II: 12 Aralık 2026 Sayacı -->
+    <section id="counter-stage" class="story-section reveal-on-scroll" aria-labelledby="counter-heading">
+      <div class="glass-panel">
+        <p id="counter-kicker" class="section-kicker"></p>
+        <h2 id="counter-heading" class="section-title">12 Aralık'tan Beri</h2>
+        <div class="counter-grid" id="counter-grid">
+          <div class="counter-box">
+            <span id="c-days" class="counter-value">0</span>
+            <span class="counter-label">Gün</span>
+          </div>
+          <div class="counter-box">
+            <span id="c-hours" class="counter-value">00</span>
+            <span class="counter-label">Saat</span>
+          </div>
+          <div class="counter-box">
+            <span id="c-minutes" class="counter-value">00</span>
+            <span class="counter-label">Dakika</span>
+          </div>
+          <div class="counter-box">
+            <span id="c-seconds" class="counter-value">00</span>
+            <span class="counter-label">Saniye</span>
+          </div>
+        </div>
+        <p id="counter-footnote" class="counter-footnote"></p>
+      </div>
+    </section>
+
+    <!-- PERDE III: Edebi Düz Yazı Bölümleri (Kaydırdıkça açılan duraklar) -->
+    <div id="chapters-container"></div>
+
+    <!-- PERDE IV: Merak Uyandıran Üç Mühürlü Not -->
+    <section class="story-section reveal-on-scroll" aria-labelledby="sealed-notes-heading">
+      <div class="section-head">
+        <p class="section-kicker">Küçük İtiraflar</p>
+        <h2 id="sealed-notes-heading" class="section-title"></h2>
+        <p id="sealed-notes-sub" class="section-sub"></p>
+      </div>
+      <div id="sealed-notes-grid" class="sealed-notes-grid"></div>
+    </section>
+
+    <!-- PERDE V: 4 Fotoğraflı Slayt Gösterisi -->
+    <section class="story-section reveal-on-scroll" aria-labelledby="gallery-heading">
+      <div class="section-head">
+        <p id="gallery-kicker" class="section-kicker"></p>
+        <h2 id="gallery-heading" class="section-title"></h2>
+        <p id="gallery-intro" class="section-sub"></p>
+      </div>
+
+      <div class="slideshow-shell" id="slideshow-shell">
+        <div class="slides-stage" id="slides-stage"></div>
+
+        <button class="slide-nav prev" id="slide-prev" type="button" aria-label="Önceki fotoğraf">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button class="slide-nav next" id="slide-next" type="button" aria-label="Sonraki fotoğraf">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <div class="slide-caption-bar">
+          <span id="slide-date" class="slide-date"></span>
+          <p id="slide-caption" class="slide-caption"></p>
+          <div id="slide-dots" class="slide-dots" role="tablist" aria-label="Slayt seçici"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERDE V.5: Zeynep'e Özel İnteraktif Mini Oyun -->
+    <section id="game-stage" class="story-section reveal-on-scroll" aria-labelledby="game-heading">
+      <div class="section-head">
+        <p id="game-kicker" class="section-kicker"></p>
+        <h2 id="game-heading" class="section-title"></h2>
+        <p id="game-subtitle" class="section-sub"></p>
+      </div>
+
+      <div class="game-shell">
+        <div class="game-mode-tabs" role="tablist" aria-label="Oyun seçimi">
+          <button type="button" class="game-tab active" data-game-tab="memory" aria-selected="true">
+            Kart Eşleştirme
+          </button>
+          <button type="button" class="game-tab" data-game-tab="quiz" aria-selected="false">
+            Bizim Hikâyemiz Testi
+          </button>
+        </div>
+
+        <!-- 1. Oyun: Kart Eşleştirme -->
+        <div id="game-panel-memory" class="game-panel">
+          <div class="game-stats">
+            <span id="memory-matches">0 / 4 Eşleşme</span>
+            <span id="memory-moves">0 Hamle</span>
+            <button id="memory-reset" type="button" class="mini-reset-btn">Yeniden Başlat</button>
+          </div>
+          <div id="memory-grid" class="memory-grid"></div>
+          <div id="memory-reveal-box" class="memory-reveal-box" aria-live="polite">
+            <p class="memory-placeholder">Aynı iki kartı eşleştir, içindeki gizli satırı gör.</p>
+          </div>
+        </div>
+
+        <!-- 2. Oyun: Bizim Hikâyemiz Testi -->
+        <div id="game-panel-quiz" class="game-panel hidden">
+          <div class="quiz-progress-row">
+            <span id="quiz-step-label">Soru 1 / 5</span>
+            <span id="quiz-score-label">Doğru: 0</span>
+          </div>
+          <h3 id="quiz-question" class="quiz-question"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+          <button id="quiz-next-btn" type="button" class="unlock-btn quiz-next-btn hidden">
+            <span>Sonraki Soru</span>
+          </button>
+        </div>
+
+        <!-- Gizli Ödül Kartı (İki oyundan herhangi biri bitince açılır) -->
+        <div id="game-reward-card" class="game-reward-card hidden" aria-live="polite">
+          <span id="game-reward-badge" class="keepsake-stamp"></span>
+          <h3 id="game-reward-title"></h3>
+          <p id="game-reward-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERDE VI: Şiir ve Kapanış Düz Yazısı -->
+    <section class="story-section reveal-on-scroll" aria-labelledby="poetry-heading">
+      <div class="letter-paper">
+        <div class="section-head compact">
+          <p id="poetry-kicker" class="section-kicker"></p>
+          <h2 id="poetry-heading" class="section-title"></h2>
+        </div>
+
+        <div id="poem-stanzas" class="poem-stanzas"></div>
+
+        <div class="hairline" aria-hidden="true"></div>
+
+        <div class="closing-prose">
+          <h3 id="closing-prose-title" class="closing-prose-title"></h3>
+          <div id="closing-prose-body"></div>
+        </div>
+
+        <div class="poem-signature">
+          <span class="signature-line"></span>
+          <span id="poem-sign-name">Hüseyin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERDE VII: Mühürlü Son Zarf (Teklif / Final Sürprizi) -->
+    <section class="story-section final-stage reveal-on-scroll" aria-label="Son Sürpriz">
+      <div id="final-sealed-card" class="final-card sealed">
+        <p id="final-seal-kicker" class="section-kicker"></p>
+        <h2 id="final-seal-prompt" class="section-title"></h2>
+        <button id="open-final-seal" class="seal-open-btn" type="button">
+          <span class="wax-seal small" aria-hidden="true"><span>12.12</span></span>
+          <span id="final-seal-btn-label">Mührü Aç</span>
+        </button>
+      </div>
+
+      <div id="final-opened-card" class="final-card opened hidden" aria-live="polite">
+        <p id="final-proposal-eyebrow" class="eyebrow"></p>
+        <h2 id="final-proposal-question" class="proposal-question"></h2>
+        <p id="final-proposal-sub" class="proposal-sub"></p>
+
+        <button id="accept-proposal-btn" class="unlock-btn proposal-btn" type="button">
+          <span id="final-accept-label">Evet, 12.12.2026</span>
+        </button>
+
+        <div id="accepted-keepsake" class="accepted-keepsake hidden">
+          <div class="keepsake-stamp">Zeynep &amp; Hüseyin • 12.12.2026</div>
+          <h3 id="final-accepted-title"></h3>
+          <p id="final-accepted-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer reveal-on-scroll">
+      <p id="footer-note"></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
